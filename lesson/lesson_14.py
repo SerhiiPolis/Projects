@@ -100,6 +100,18 @@
 #         prices.append(new_price)
 #
 #     if num == 3:
+#
+#         total = 0
+#
+#         for product in count:
+#             ind = products.index(product)
+#             price = prices[ind]
+#
+#             total += price
+#
+#         print(f"Загальна ціна кошика: {total}")
+
+
 # З пунктом 3 виникла проблема, якщо не важко, поясніть будь ласка
 # як вивести загальну ціну. Дуже дякую.
 
@@ -157,13 +169,14 @@
 #         chosen_stat = input("\nОберіть характеристику для покращення: ")
 #         if chosen_stat in STAT_NAMES:
 #              ind = STAT_NAMES.index(chosen_stat)
+#              bonus = random.randint(20, 30)
 #              stats[ind] += bonus
 #              print(f"{chosen_stat} підвищено на {bonus} поінтів")
 #
 #     elif choice == 3:
 #         print("Доступні скіли:")
-#         for i in ("fireball", "lightning","silence"):
-#             print(i)
+#         for skill in ("fireball", "lightning","silence"):
+#             print(skill)
 #
 #     elif choice == 4:
 #         skil = input("З яким скілом бажаєте ознайомитись?:")
