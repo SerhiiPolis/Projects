@@ -13,27 +13,27 @@ secret_word = random.choice(words)
 hidden_word = ["_"] * len(secret_word)
 
 while True:
-    choise = input("Введіть слово з 5 літер:").lower()
-    if choise == "END":
+    word = input("Введіть слово з 5 літер:").lower()
+    if word == "END":
         print("Гру закінчено!")
         print(f"Секретне слово - {secret_word} ")
         break
 
-    if not choise.isalpha():
+    if not word.isalpha():
         print("В слові є цифри!")
         continue
 
-    if len(choise) != 5:
+    if len(word) != 5:
         print("Має бути слово з 5 літер")
         continue
 
-    for i in range(len(choise)):
-        if choise[i] == secret_word[i]:
-            hidden_word[i] = choise[i]
-        if choise[i] in secret_word and choise[i] != secret_word[i]:
-            print(f"Буква {choise[i].upper()} є в слові, але не на свому місці !")
+    for i in range(len(word)):
+        if word[i] == secret_word[i]:
+            hidden_word[i] = word[i]
+        elif word[i] in secret_word:
+            print(f"Буква {word[i].upper()} є в слові, але не на свому місці !")
 
-    print(hidden_word)
+    print("".join(hidden_word))
 
     if "_" not in hidden_word:
         print("ПЕРЕМОГА !!!")
