@@ -19,4 +19,36 @@
 
 # Завдання 2
 
-# def order(name:[str], size:[str])
+# cofee = ["еспресо", "американо", "лате", "капучино"]
+# milk_type = ["звичайне", "кокосове", "мигдальне"]
+# size_type = ["маленький", "середній", "великий"]
+#
+# def order(name:str, size:str, sugar:int, milk:str="Без молока", in_place=False)->None:
+#     name.lower()
+#     if name not in cofee:
+#         print("Такого напою немає")
+#         return
+#
+#     if size not in size_type:
+#         print("Такого розміру немає")
+#         return
+#
+#     if milk not in milk_type:
+#         print("Такого молока немає")
+#         return
+#
+#     print(f"{name}")
+#
+#     if sugar == 0:
+#         sugar =str("без цукру")
+#         print(f"\t{milk} молоко, {sugar}")
+#     else:
+#         print(f"\t{milk} молоко, {sugar} ложок цукру")
+#
+#
+#     if in_place == False:
+#         print("\tЗ собою")
+#     else:
+#         print("\tУ закладі")
+#
+# order("еспресо", "великий", 2,"звичайне", True)
