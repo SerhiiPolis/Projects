@@ -11,31 +11,31 @@ def show_menu():
     print("\t5. вихід")
 
 
-def show_costs(costs):
+def show_costs(costs: list[int]) -> None:
     print("Ваші витрати:")
     for i in range(len(costs_names)):
         print(f"\t{costs_names[i]} -- {costs[i]}грн.")
 
 
-def add_cost(costs):
+def add_cost(costs: list[int], costs_name: list[str]) -> None:
     name = input("Назва витрати:")
     costs_names.append(name)
-    sum = int(input("Сума витрати:"))
-    if sum < 0:
+    cost = int(input("Сума витрати:"))
+    if cost < 0:
         print("Число має бути додатнім")
         return
-    else:
-        costs.append(sum)
+
+    costs.append(cost)
 
 
-def show_max_cost(costs):
+def show_max_cost(costs: list[int]) -> None:
     for i in range(len(costs)):
         if costs[i] == max(costs):
             print("Найбільша витрата:")
             print(f"\t{costs_names[i]} --- {costs[i]} грн.")
 
 
-def costs_percent(costs):
+def costs_percent(costs: list[int]) -> None:
     count = 0
     num = int(input("Введіть суму:"))
     for i in range(len(costs)):
@@ -48,6 +48,9 @@ def costs_percent(costs):
 
 
 def main():
+    costs_names = ["інтернет", "заправка", "магазин"]
+    costs = [400, 500, 1000]
+
     show_menu()
 
     while True:
@@ -57,7 +60,7 @@ def main():
             show_costs(costs)
 
         elif choice == 2:
-            add_cost(costs)
+            add_cost(costs, costs_names)
 
         elif choice == 3:
             show_max_cost(costs)
