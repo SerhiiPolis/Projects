@@ -1,4 +1,3 @@
-from string_utils import delete_symbol
+from string_utils import main
 
-text = input("Введіть текст:")
-print(delete_symbol(text))
+main()
