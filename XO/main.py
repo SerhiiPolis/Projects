@@ -1,4 +1,9 @@
 def get_board():
+    """
+    Показує гравцям ігрове поле
+    :return: None
+    """
+
     row1 = ["_", "_", "_"]
     row2 = ["_", "_", "_"]
     row3 = ["_", "_", "_"]
@@ -8,6 +13,15 @@ def get_board():
 
 
 def make_user_move(board: list[list[str]]) -> None:
+    """
+    Просить гравця зробити хід, вибрати рядок,
+    місце і символ.
+    Попереджає про неправильно введені номери рядка, місця
+    і символа. Попереджає чи зайняте місце ходу.
+    :param board:list[list[str]] -- ігрове поле
+    :return:
+    """
+
     get_row = int(input("Виберіть рядок (1, 2 чи 3):"))
     if get_row < 1 or get_row > 3:
         print("Неправильний номер рядка!")
@@ -31,6 +45,11 @@ def make_user_move(board: list[list[str]]) -> None:
 
 
 def no_winner(board: list[list[str]]) -> bool:
+    """
+    Попереджає гравців про нічию
+    :param board: list[list[str] -- ігрове поле
+    :return:
+    """
     for row in board:
         if "_" in row:
             return False
@@ -39,6 +58,13 @@ def no_winner(board: list[list[str]]) -> bool:
 
 
 def check_winner(board: list[list[str]]) -> bool:
+    """
+    Визначає всі можливі вріанти перемоги
+    і виводить на екран переможця
+    :param board: list[list[str]] -- ігрове поле
+    :return: True -- якщо перемога
+    """
+
     if board[0][0] == board[0][1] == board[0][2] != "_":
         print(f"Переможець --- {board[0][0]}")
         return True
@@ -71,13 +97,31 @@ def check_winner(board: list[list[str]]) -> bool:
         print(f"Переможець --- {board[0][2]}")
         return True
 
+    return False
 
-def show_board(board):
+
+def show_board(board: list[list[str]]):
+    """
+    Показує граввцям ігрове поле після кожного
+    ходу гравців
+    :param board: list[list[str]] -- ігрове поле
+    :return:
+    """
+
     for row in board:
         print(" ".join(row))
 
 
 def main():
+    """
+    Основна функція яка запускає гру "Хрестики нулики"
+    - Запутує гравця на якому місці і яким символом
+       гравець хоче зробити хід
+    - Попереджає про можливі помилки під час гри
+        і про нічию
+    - Визначає переможця
+    :return:
+    """
     board = get_board()
 
     while True:
@@ -95,6 +139,3 @@ def main():
 
 
 main()
-
-# Перевірте будь ласка чи все ок?
-# Якщо все ок, то я розпишу документацію і кину в ДЗ, можно так зробити?
